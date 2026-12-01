@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 BardiaT94
+// Copyright (c) 2026 Bardia Taghavi
 //
 // First-order DOM AND, two shares (Gross et al., "Domain-Oriented Masking", 2016).
 // c = a & b. Each domain keeps its own product a_shi & b_shi. The two cross products

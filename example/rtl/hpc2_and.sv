@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 BardiaT94
+// Copyright (c) 2026 Bardia Taghavi
 //
 // First-order HPC2 AND, two shares (Cassiers et al., "Hardware Private Circuits",
 // IEEE TC 2021, ePrint 2020/185).

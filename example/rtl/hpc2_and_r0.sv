@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 BardiaT94
+// Copyright (c) 2026 Bardia Taghavi
 //
 // Negative control: HPC2 AND with the fresh random bit tied to 0. PROLEAD must report LEAKAGE.
 module hpc2_and_r0 (

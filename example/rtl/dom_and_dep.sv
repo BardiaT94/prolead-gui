@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 BardiaT94
+// Copyright (c) 2026 Bardia Taghavi
 //
 // DOM AND computing a & a: both inputs use the same shares. Leaks (DOM is not PINI).
 module dom_and_dep (

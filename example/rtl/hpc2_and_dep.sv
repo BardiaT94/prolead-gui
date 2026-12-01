@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 BardiaT94
+// Copyright (c) 2026 Bardia Taghavi
 //
 // HPC2 AND computing a & a: both inputs use the same shares. Stays secure (HPC2 is PINI).
 module hpc2_and_dep (
