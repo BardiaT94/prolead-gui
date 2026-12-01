@@ -38,11 +38,20 @@ browser. It was developed on Linux.
 git clone https://github.com/BardiaT94/prolead-gui.git
 cd prolead-gui
 ./install_prolead.sh        # only if PROLEAD is not installed yet (needs Nix, see below)
-python3 gui/server.py       # opens http://127.0.0.1:8765 with the example project
+./install_gui.sh            # adds the prolead-gui command and an app-menu entry
+prolead-gui                 # opens the GUI in your browser
 ```
 
 Press **Run all targets**. After about ten seconds every target of the example should show the
-verdict it expects.
+verdict it expects. **Quit GUI** in the sidebar stops it (or Ctrl+C in the terminal).
+
+- `prolead-gui` inside a project folder (one with a `targets.json`) opens that project; anywhere
+  else it opens the example.
+- `./install_gui.sh path/to/project` adds an app-menu entry for that project, so it opens with one
+  click and no terminal.
+- Starting it again while it runs just reopens the browser tab. A second project gets the next free
+  port by itself.
+- Without installing anything: `python3 gui/server.py` from the repo folder.
 
 `install_prolead.sh` clones PROLEAD into `~/tools/PROLEAD`, builds it with Nix (the first build
 compiles Boost with Python support, which can take half an hour) and links the binary to
@@ -80,7 +89,7 @@ A project is a folder like `example/`:
 | `synth.sh <top>` | writes the gate netlist to `netlist/<top>.v`; the example uses Yosys and PROLEAD's `custom` cell library |
 | `run.sh` | optional, runs targets from the terminal |
 
-Start the GUI on it with `python3 gui/server.py --project path/to/project`. New targets can also
+Start the GUI on it with `prolead-gui` from inside that folder, or `prolead-gui --project path/to/project`. New targets can also
 be created from the sidebar. Results go to `results/<target>/`, and every run is archived in
 `results/<target>/runs/<date_time>/` with the config and netlist it used, so you can always compare
 later.

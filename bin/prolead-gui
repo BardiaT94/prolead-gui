@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Start the PROLEAD GUI. Uses the project in the current folder if it has a targets.json,
+# otherwise the example project. Options are passed on to gui/server.py (--project, --port, --no-open).
+here=$(dirname "$(readlink -f "$0")")
+exec python3 "$here/../gui/server.py" "$@"

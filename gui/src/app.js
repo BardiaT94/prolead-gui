@@ -27,7 +27,7 @@ async function boot(){await refresh();try{st.schema=await api('/api/schema')}cat
   es.addEventListener('done',async e=>{const d=JSON.parse(e.data);const s=d.summary;
     toast(`${d.t}: ${s?s.verdict:'no result'}${s&&s.expect?(s.match?' (as expected)':' (expected '+s.expect+')'):''}`);
     await refresh();if(d.t===st.sel){st.resultFor=null;st.graphFor=null;}if(st.tab==='schem'&&d.t===st.sel)await openSchem();else if(st.tab==='compare')await openCompare();else if(st.tab!=='waves')drawView();});
-  es.onerror=()=>{$('#mach').textContent='Lost connection to the server. Is gui/server.py still running?';};}
+  es.onerror=()=>{if(st.quit){es.close();return;}$('#mach').textContent='Lost connection to the server. Is it still running? Start it with prolead-gui.';};}
 
 function drawMach(){const m=st.machine;$('#mach').innerHTML=`${esc(m.cpu||'')} · ${m.cores} threads · ${m.ram_gb} GB RAM<br>${esc(m.prolead||'')} · <span class="mono">${esc(m.lab||'')}</span>`;}
 
@@ -324,6 +324,7 @@ function drawSignoff(){const ts=st.targets,ran=ts.filter(t=>t.last),ok=ran.filte
 /* ----- sidebar actions ----- */
 $('#runAll').onclick=()=>api('/api/run',{targets:st.targets.map(t=>t.name)}).catch(e=>toast(e.message));
 $('#stopBtn').onclick=()=>api('/api/stop',{}).catch(e=>toast(e.message));
+$('#quitBtn').onclick=async()=>{try{await api('/api/quit',{});}catch(e){}st.quit=true;document.body.innerHTML='<main style="max-width:560px;margin:80px auto;padding:0 20px;font-family:var(--f-head)"><h1>PROLEAD GUI stopped</h1><p>You can close this tab. Start it again with <code>prolead-gui</code> or from the app menu.</p></main>';};
 $('#ntCreate').onclick=async()=>{const b={name:$('#ntName').value.trim(),top:$('#ntTop').value.trim(),copy_from:$('#ntCopy').value||null,expect:$('#ntExpect').value,note:$('#ntNote').value.trim()};
   try{await api('/api/target',b);await refresh();$('#newBox').open=false;toast('Created '+b.name);await select(b.name);}catch(e){toast(e.message);}};
 boot().catch(e=>{$('#view').innerHTML=`<div class="warn">Could not reach the server: ${esc(e.message)}. Start it with <code>python3 gui/server.py</code>.</div>`;});

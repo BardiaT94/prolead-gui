@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import threading
 import time
+import urllib.request
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -33,10 +34,11 @@ from urllib.parse import parse_qs, urlparse
 
 GUI = Path(__file__).resolve().parent
 def default_project():
-    """$PROLEAD_PROJECT, else the folder above gui/ if it has targets.json, else ../example."""
+    """$PROLEAD_PROJECT, else the current folder, the folder above gui/ or ../example, whichever
+    first has a targets.json."""
     if os.environ.get("PROLEAD_PROJECT"):
         return Path(os.environ["PROLEAD_PROJECT"]).resolve()
-    for p in (GUI.parent, GUI.parent / "example"):
+    for p in (Path.cwd(), GUI.parent, GUI.parent / "example"):
         if (p / "targets.json").exists():
             return p.resolve()
     return GUI.parent.resolve()
@@ -715,6 +717,11 @@ class Handler(BaseHTTPRequestHandler):
                         targets[t][k] = b[k]
                 save_targets(targets)
                 return self.send_json(targets[t])
+            if u.path == "/api/quit":
+                RUNNER.stop()
+                self.send_json({"bye": True})
+                threading.Thread(target=self.server.shutdown, daemon=True).start()
+                return
             if u.path == "/api/export":
                 return self.send_json({"file": export_report()})
             self.send_json({"error": "not found"}, 404)
@@ -763,10 +770,28 @@ def main():
         print(f"archived results/{a.archive}/runs/{info['id']}" if info else f"nothing to archive for {a.archive}")
         return
     migrate_archive()
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    srv = None
+    for port in range(a.port, a.port + 20):
+        url = f"http://127.0.0.1:{port}/"
+        try:  # already running for this project? then just open it
+            with urllib.request.urlopen(url + "api/state", timeout=0.5) as r:
+                if json.loads(r.read()).get("machine", {}).get("lab") == str(LAB):
+                    print(f"PROLEAD GUI already running on {url}")
+                    if not a.no_open:
+                        webbrowser.open(url)
+                    return
+            continue  # another program or project uses this port
+        except OSError:
+            pass
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+            break
+        except OSError:
+            continue
+    if srv is None:
+        raise SystemExit(f"no free port between {a.port} and {a.port + 19}")
     srv.daemon_threads = True
-    url = f"http://127.0.0.1:{a.port}/"
-    print(f"PROLEAD GUI on {url}  (project {LAB}, Ctrl+C to stop)")
+    print(f"PROLEAD GUI on {url}  (project {LAB}; Quit button or Ctrl+C to stop)", flush=True)
     if not a.no_open:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
