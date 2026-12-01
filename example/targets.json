@@ -1,0 +1,10 @@
+{
+  "t1_dom_and": {"top": "dom_and", "expect": "OKAY", "note": "DOM AND, independent inputs, probing security"},
+  "t2_hpc2_and": {"top": "hpc2_and", "expect": "OKAY", "note": "HPC2 AND, independent inputs, probing security"},
+  "t3_hpc2_r0": {"top": "hpc2_and_r0", "expect": "LEAKAGE", "note": "Negative control: HPC2 AND with r tied to 0"},
+  "t4_dom_dep": {"top": "dom_and_dep", "expect": "LEAKAGE", "note": "DOM AND with b = a (inputs built from the same shares)"},
+  "t4b_dom_dep_noglitch": {"top": "dom_and_dep", "expect": "OKAY", "note": "Same as t4 with glitch extension and transitions off (demonstration only)"},
+  "t5_hpc2_dep": {"top": "hpc2_and_dep", "expect": "OKAY", "note": "HPC2 AND with b = a (inputs built from the same shares)"},
+  "t6_hpc2_pini": {"top": "hpc2_and", "expect": "OKAY", "note": "HPC2 AND, PINI notion"},
+  "t7_dom_pini": {"top": "dom_and", "expect": "LEAKAGE", "note": "DOM AND, PINI notion"}
+}

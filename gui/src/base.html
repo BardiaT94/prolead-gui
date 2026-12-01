@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page title</title>
+<meta name="description" content="One sentence on what this page is for.">
+<style>
+/* ===== fonts =====
+   Exo 2 and Bookerly are used when installed; otherwise the fallbacks in the tokens below.
+   Persian page (lang="fa"): paste the whole of assets/fonts/vazirmatn.css here. */
+
+/* ===== core: tokens (Catppuccin Latte / Mocha) ===== */
+:root{
+  --bg:#eff1f5; --surface:#f8fafc; --surface2:#e6e9ef; --line:#ccd0da;
+  --ink:#1e1e2e; --ink2:#4c4f69; --muted:#6c6f85;
+  --teal:#179299; --sapphire:#209fb5; --blue:#1e66f5; --lavender:#7287fd;
+  --mauve:#8839ef; --peach:#df8e1d; --green:#40a02b; --red:#d20f39; --sky:#04a5e5;
+  --t-teal:#e3f4f4; --t-sapphire:#e3f4fb; --t-blue:#e7f0fe; --t-lavender:#f0f2ff;
+  --t-mauve:#f5edfd; --t-peach:#fef9ef; --t-green:#e4f7e3; --t-red:#fde8ee;
+  --s1:#1e66f5; --s2:#df8e1d;            /* chart series, validated light */
+  --radius:10px; --shadow:0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05);
+  --f-head:"Exo 2","Exo","Segoe UI",system-ui,sans-serif;
+  --f-body:"Bookerly","Charter","Georgia",serif;
+  --f-mono:"JetBrains Mono","Fira Code","Cascadia Code",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1e1e2e; --surface:#24273a; --surface2:#313244; --line:#45475a;
+  --ink:#cdd6f4; --ink2:#bac2de; --muted:#9399b2;
+  --teal:#94e2d5; --sapphire:#74c7ec; --blue:#89b4fa; --lavender:#b4befe;
+  --mauve:#cba6f7; --peach:#fab387; --green:#a6e3a1; --red:#f38ba8; --sky:#89dceb;
+  --t-teal:#1f3a3d; --t-sapphire:#1d3445; --t-blue:#1f2d4a; --t-lavender:#2a2d4d;
+  --t-mauve:#33284a; --t-peach:#3d3025; --t-green:#233a2a; --t-red:#43263a;
+  --s1:#5b8def; --s2:#c07a20; --shadow:none; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#1e1e2e; --surface:#24273a; --surface2:#313244; --line:#45475a;
+  --ink:#cdd6f4; --ink2:#bac2de; --muted:#9399b2;
+  --teal:#94e2d5; --sapphire:#74c7ec; --blue:#89b4fa; --lavender:#b4befe;
+  --mauve:#cba6f7; --peach:#fab387; --green:#a6e3a1; --red:#f38ba8; --sky:#89dceb;
+  --t-teal:#1f3a3d; --t-sapphire:#1d3445; --t-blue:#1f2d4a; --t-lavender:#2a2d4d;
+  --t-mauve:#33284a; --t-peach:#3d3025; --t-green:#233a2a; --t-red:#43263a;
+  --s1:#5b8def; --s2:#c07a20; --shadow:none; color-scheme:dark;}
+
+/* Persian: one font for everything, taller lines, never letter-spacing or uppercase on Persian text */
+html[lang="fa"]{--f-head:"Vazirmatn",Tahoma,sans-serif;--f-body:"Vazirmatn",Tahoma,sans-serif}
+html[lang="fa"] body{font-size:16.5px;line-height:1.95}
+html[lang="fa"] h1,html[lang="fa"] h2,html[lang="fa"] h3{line-height:1.5;letter-spacing:0}
+html[lang="fa"] .kicker{letter-spacing:0;text-transform:none;font-size:.9rem}
+html[lang="fa"] p,html[lang="fa"] li{max-width:80ch}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ===== core: layout (logical properties, so dir="rtl" mirrors it) ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--f-body)}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 24px}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 0;font:14px/1.5 var(--f-head)}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-inline-start:2px solid transparent}
+nav.toc a.on{color:var(--ink);border-inline-start-color:var(--teal);font-weight:600}
+nav.toc .brand{font-weight:700;color:var(--ink);padding:0 10px 14px;letter-spacing:.02em}
+main{padding:28px 0 120px;min-width:0}
+header.hero{padding:28px 0 8px}
+h1,h2,h3{font-family:var(--f-head);line-height:1.2;letter-spacing:.005em}
+h1{font-size:2.4rem;margin:.2em 0 .3em}
+h2{font-size:1.65rem;margin:2.6em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.36rem;font-weight:700;margin:2.2em 0 .6em;padding-bottom:.3em;border-bottom:2px solid var(--line);display:flex;align-items:baseline;gap:.55em}
+h3 .num,h2 .num{flex:none;color:var(--teal);border:2px solid var(--teal);border-radius:7px;padding:0 .32em;font-size:.86em;line-height:1.35}
+.lede{font-size:1.15rem;color:var(--ink2);max-width:70ch}
+p,li{max-width:72ch}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--surface2);padding:.08em .35em;border-radius:4px}
+a{color:var(--blue)}
+.kicker{font:600 .8rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.theme-btn{position:fixed;top:14px;inset-inline-end:16px;z-index:5;font:600 13px var(--f-head);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
+/* phone: the sidebar becomes a row of chips above the content */
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 16px}
+  nav.toc{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;padding:56px 0 4px;scrollbar-width:thin}
+  nav.toc .brand{display:none}
+  nav.toc a{flex:none;border:1px solid var(--line);border-radius:999px;padding:2px 12px;background:var(--surface);white-space:nowrap}
+  nav.toc a.on{border-color:var(--teal)}
+  main{padding-top:8px}
+  h1{font-size:1.9rem}
+}
+
+/* ===== core: components ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--surface);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);border-inline-start:4px solid var(--teal)}
+.stat b{display:block;font:700 1.7rem var(--f-head);color:var(--ink)}
+.stat span{font:13px var(--f-head);color:var(--muted)}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:18px 0}
+.note{background:var(--t-peach);border-inline-start:4px solid var(--peach);border-radius:8px;padding:10px 14px;margin:16px 0}
+.key{background:var(--t-teal);border-inline-start:4px solid var(--teal);border-radius:8px;padding:10px 14px;margin:16px 0}
+.warn{background:var(--t-red);border-inline-start:4px solid var(--red);border-radius:8px;padding:10px 14px;margin:16px 0}
+.ok{background:var(--t-green);border-inline-start:4px solid var(--green);border-radius:8px;padding:10px 14px;margin:16px 0}
+.btn{font:600 13px var(--f-head);background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:0}
+.seg button{font:600 13px var(--f-head);background:var(--surface2);color:var(--ink);border:1px solid var(--line);padding:5px 11px;cursor:pointer;border-radius:0}
+.seg button:hover{border-color:var(--teal)}
+.seg button:first-child{border-start-start-radius:6px;border-end-start-radius:6px}
+.seg button:last-child{border-start-end-radius:6px;border-end-end-radius:6px}
+.seg button.on{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+label{font:14px/1.4 var(--f-head);color:var(--muted)}
+table{border-collapse:collapse;width:100%;font:14px/1.45 var(--f-head);margin:14px 0}
+th,td{text-align:start;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font:13px/1.4 var(--f-head);padding:6px 9px;border-radius:6px;max-width:300px;opacity:0;transition:opacity .12s}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:var(--bg);font:14px var(--f-head);padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
+.toast.show{opacity:1}
+details{background:var(--surface);border-radius:8px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font:600 15px var(--f-head)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  .theme-btn,nav.toc,.no-print,.toast,.tip{display:none!important}
+  .wrap{display:block;padding:0}
+  body{background:#fff;color:#000}
+  .card,.stat,details,.fig{box-shadow:none;break-inside:avoid}
+  a{color:inherit}
+}
+
+/* ===== layer css ===== */
+
+/* ===== page css ===== */
+</style>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" type="button" data-labels="Theme: light,Theme: dark,Theme: auto">Theme</button>
+<div class="wrap">
+<nav class="toc" id="toc"><div class="brand">Short name</div></nav>
+<main>
+<header class="hero">
+  <div class="kicker">Topic area</div>
+  <h1>Page title</h1>
+  <p class="lede">Two sentences: what this page is and who it is for.</p>
+</header>
+
+<h2 id="first">First section</h2>
+<p>Content.</p>
+</main>
+</div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== core: helpers ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function S(tag,attrs={},parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function H(tag,attrs={},parent,text){const e=document.createElement(tag);for(const k in attrs)k==='class'?e.className=attrs[k]:e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* Persian digits for anything JS writes into a Persian page: toFa(12.5) -> '۱۲٫۵' */
+const toFa=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace(/(\d|[۰-۹])\.(?=[۰-۹])/g,'$1٫');
+/* storage that never throws (private windows, blocked storage) */
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+/* toast('Copied') ; copyText(text).then(...) */
+function toast(msg){const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1600)}
+function copyText(s){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s);
+  return new Promise((res,rej)=>{const ta=H('textarea',{style:'position:fixed;opacity:0'},document.body);ta.value=s;ta.select();try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}ta.remove()})}
+
+/* theme: light by default; toggle cycles light / dark / auto (system). Labels come from data-labels. */
+(function(){const r=document.documentElement,b=$('#themeBtn');if(!b)return;const L=(b.dataset.labels||'Theme: light,Theme: dark,Theme: auto').split(',');
+  const M=['light','dark','auto'];let m=store.get('theme')||'light';if(!M.includes(m))m='light';
+  const apply=()=>{if(m==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',m);b.textContent=L[M.indexOf(m)];document.dispatchEvent(new Event('themechange'));};
+  b.onclick=()=>{m=M[(M.indexOf(m)+1)%3];store.set('theme',m);apply();};apply();})();
+
+/* table of contents from main h2[id] (data-toc overrides the text), with scroll spy */
+(function(){const toc=$('#toc');if(!toc)return;const hs=$$('main h2[id]');
+  hs.forEach(h=>H('a',{href:'#'+h.id},toc,h.dataset.toc||h.textContent));
+  const links=$$('a',toc);const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'0px 0px -70% 0px'});
+  hs.forEach(h=>io.observe(h));})();
+
+/* tooltip: any element with data-tip (HTML or SVG) */
+(function(){const t=$('#tip');if(!t)return;document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');
+  if(!el){t.style.opacity=0;return}t.textContent=el.getAttribute('data-tip');t.style.opacity=1;
+  const x=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8);t.style.left=Math.max(8,x)+'px';t.style.top=(e.clientY+14)+'px';});})();
+
+/* segmented control: seg(parent, ['A','B'], onChange, initialIndex) */
+function seg(parent,labels,on,init=0){const d=H('span',{class:'seg'},parent);const bs=labels.map((l,i)=>{const b=H('button',{type:'button'},d,l);b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');on(i,l)};return b});bs[init].classList.add('on');return d;}
+
+/* print: open every <details> while printing, restore after */
+(function(){let st=[];addEventListener('beforeprint',()=>{const ds=$$('details');st=ds.map(d=>d.open);ds.forEach(d=>d.open=true)});
+  addEventListener('afterprint',()=>{$$('details').forEach((d,i)=>{if(i<st.length)d.open=st[i]})});})();
+</script>
+<script>
+/* ===== layer js, then page scripts ===== */
+</script>
+</body>
+</html>

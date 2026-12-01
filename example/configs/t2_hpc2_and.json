@@ -1,0 +1,57 @@
+{
+  "performance": {
+    "max_number_of_threads": "all",
+    "minimize_probing_sets": "trivial",
+    "number_of_entries_in_report": 10
+  },
+  "simulation": {
+    "groups": [
+      "2'b11",
+      "2'b$$"
+    ],
+    "number_of_clock_cycles": 4,
+    "always_random_inputs": [
+      "r"
+    ],
+    "output_shares": [
+      "c_sh0",
+      "c_sh1"
+    ],
+    "expected_output": [
+      "1'b1",
+      "1'b$"
+    ],
+    "input_sequence": [
+      {
+        "signals": [
+          {
+            "name": "a_sh0",
+            "value": "group_in0[0]"
+          },
+          {
+            "name": "b_sh0",
+            "value": "group_in0[1]"
+          },
+          {
+            "name": "a_sh1",
+            "value": "group_in1[0]"
+          },
+          {
+            "name": "b_sh1",
+            "value": "group_in1[1]"
+          }
+        ]
+      }
+    ],
+    "number_of_simulations": 1024000,
+    "number_of_simulations_per_step": 128000,
+    "number_of_simulations_per_write": 1024000
+  },
+  "hardware": {
+    "clock_signal_name": "clk"
+  },
+  "side_channel_analysis": {
+    "order": 1,
+    "transitional_leakage": true
+  }
+}

@@ -1,0 +1,18 @@
+<header class="hero">
+  <div class="kicker">PROLEAD sign-off</div>
+  <h1>PROLEAD results</h1>
+  <p class="lede">{{OK}} of {{N}} targets gave the expected verdict. Generated {{DATE}} from <code>{{LAB}}</code> with {{PROLEAD}}.</p>
+</header>
+<h2 id="results">Results</h2>
+<div class="tablewrap"><table>
+<tr><th>Target</th><th>Top module</th><th>Notion and model</th><th>Expected</th><th>Result</th><th class="n">−log10(p)</th><th class="n">Simulations</th><th class="n">Leaking sets</th><th>Top probe</th><th>Run</th></tr>
+{{ROWS}}
+</table></div>
+<h2 id="read">How to read this</h2>
+<ul>
+<li><b>Result</b> is PROLEAD's verdict: LEAKAGE when the highest −log10(p) of any probing set reaches 5, OKAY below that. Red means the verdict differs from the expected one.</li>
+<li><b>Expected</b> is set per target. Negative controls (a deliberately broken copy, for example the random bit tied to 0) must give LEAKAGE; that shows the setup can see a flaw.</li>
+<li><b>−log10(p)</b> is the G-test score of the most leaking probing set at the end of the run; "inf" means p rounded to 0.</li>
+<li><b>Leaking sets</b> counts probing sets (one probe and everything it sees through glitches and transitions) that reached 5, out of all evaluated.</li>
+<li>OKAY means no leak large enough to show up in this many simulations. The full console log and JSON reports of each run are in <code>results/&lt;target&gt;/</code>.</li>
+</ul>

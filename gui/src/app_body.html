@@ -1,0 +1,32 @@
+<header class="bar">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill:var(--teal)"/><path d="M8 44 H20 V30 H32 V44 H44 V30 H56" fill="none" style="stroke:var(--bg)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 9 L35 23" style="stroke:var(--bg)" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="27" r="5" style="fill:var(--bg)"/></svg>PROLEAD GUI</div>
+  <div class="mach" id="mach"></div>
+  <button class="theme-btn" id="themeBtn" type="button" data-labels="Theme: light,Theme: dark,Theme: auto">Theme</button>
+</header>
+<div class="app">
+  <aside class="side">
+    <h4>Targets</h4>
+    <div class="tlist" id="tlist" role="list"></div>
+    <div class="acts">
+      <button class="btn primary" id="runAll" type="button">Run all targets</button>
+      <button class="btn danger" id="stopBtn" type="button">Stop</button>
+      <details id="newBox"><summary>New target</summary>
+        <div class="newt">
+          <label>Name<input id="ntName" type="text" placeholder="t8_my_gadget" spellcheck="false"></label>
+          <label>Top module<input id="ntTop" type="text" list="topList" placeholder="hpc2_and" spellcheck="false"></label>
+          <datalist id="topList"></datalist>
+          <label>Copy config from<select id="ntCopy"></select></label>
+          <label>Expected verdict<select id="ntExpect"><option>OKAY</option><option>LEAKAGE</option></select></label>
+          <label>Note<input id="ntNote" type="text"></label>
+          <button class="btn" id="ntCreate" type="button">Create</button>
+        </div>
+      </details>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
